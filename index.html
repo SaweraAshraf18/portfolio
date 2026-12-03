@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Makes the page scale correctly on phones (responsive design) -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sawera Ashraf | Electrical Engineering Student</title>
+<meta name="description" content="Portfolio of Sawera Ashraf, first-semester Electrical Engineering student at the Institute of Space Technology.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=Source+Serif+4:wght@400;600&display=swap" rel="stylesheet">
+
+<style>
+/* ---------- 1. Design tokens (colors and fonts live here, so they are easy to change) ---------- */
+:root {
+  --board: #0f2e2b;      /* dark PCB green */
+  --board-soft: #17413d;
+  --paper: #f4f7f5;      /* page background */
+  --ink: #14211f;        /* main text */
+  --muted: #4d625f;      /* secondary text */
+  --copper: #c2702d;     /* accent, like copper traces on a circuit board */
+  --line: #d3dedb;       /* borders */
+  --head: "Space Grotesk", system-ui, sans-serif;
+  --body: "Source Serif 4", Georgia, serif;
+}
+
+/* ---------- 2. Base styles ---------- */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: var(--body); background: var(--paper); color: var(--ink); line-height: 1.7; font-size: 1.05rem; }
+a { color: inherit; }
+:focus-visible { outline: 3px solid var(--copper); outline-offset: 3px; }
+.wrap { width: min(1000px, 92%); margin: 0 auto; }
+h1, h2, h3 { font-family: var(--head); line-height: 1.2; }
+h2 { font-size: 1.9rem; margin-bottom: 1.5rem; padding-left: .8rem; border-left: 5px solid var(--copper); }
+section { padding: 4rem 0 1rem; }
+
+/* ---------- 3. Navigation ---------- */
+nav { background: var(--board); position: sticky; top: 0; z-index: 10; }
+nav .wrap { display: flex; flex-wrap: wrap; gap: .3rem 1.4rem; padding: .8rem 0; align-items: center; }
+nav .brand { font-family: var(--head); font-weight: 700; color: #fff; margin-right: auto; text-decoration: none; }
+nav a.link { color: #cfe3df; text-decoration: none; font-family: var(--head); font-size: .95rem; }
+nav a.link:hover { color: #fff; text-decoration: underline; text-decoration-color: var(--copper); text-underline-offset: 6px; }
+
+/* ---------- 4. Hero / About ---------- */
+.hero { background: var(--board); color: #eaf3f1; padding: 4.5rem 0 4rem; position: relative; overflow: hidden; }
+.hero .wrap { display: grid; grid-template-columns: 1.2fr .8fr; gap: 2rem; align-items: center; position: relative; }
+.hero h1 { font-size: clamp(2.3rem, 6vw, 3.8rem); color: #fff; margin-bottom: .6rem; }
+.hero .role { font-family: var(--head); color: #f0b47e; font-size: 1.15rem; margin-bottom: 1.2rem; }
+.hero p { max-width: 55ch; color: #cfe3df; }
+.btns { margin-top: 1.6rem; display: flex; gap: .8rem; flex-wrap: wrap; }
+.btn { font-family: var(--head); padding: .7rem 1.3rem; border-radius: 6px; text-decoration: none; border: 2px solid var(--copper); }
+.btn.primary { background: var(--copper); color: #fff; }
+.btn.ghost { color: #fff; }
+.btn:hover { filter: brightness(1.12); }
+.circuit { width: 100%; max-width: 320px; justify-self: center; }
+
+/* ---------- 5. Cards, lists, timeline ---------- */
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1.2rem; }
+.card { background: #fff; border: 1px solid var(--line); border-radius: 8px; padding: 1.3rem; }
+.card h3 { font-size: 1.15rem; margin-bottom: .4rem; }
+.card p, .tl p { color: var(--muted); font-size: 1rem; }
+.tag { display: inline-block; font-family: var(--head); font-size: .8rem; color: var(--copper); border: 1px solid var(--copper); border-radius: 99px; padding: .05rem .7rem; margin-bottom: .6rem; }
+
+/* Education timeline: a real sequence, so a line with dots makes sense */
+.tl { border-left: 3px solid var(--line); margin-left: .5rem; }
+.tl > div { position: relative; padding: 0 0 1.8rem 1.6rem; }
+.tl > div::before { content: ""; position: absolute; left: -10px; top: .45rem; width: 17px; height: 17px; border-radius: 50%; background: var(--paper); border: 4px solid var(--copper); }
+.tl h3 { font-size: 1.15rem; }
+.tl .when { font-family: var(--head); font-size: .9rem; color: var(--copper); }
+
+.chips { display: flex; flex-wrap: wrap; gap: .6rem; list-style: none; }
+.chips li { background: var(--board); color: #fff; font-family: var(--head); font-size: .95rem; padding: .4rem 1rem; border-radius: 6px; }
+.chips.alt li { background: #fff; color: var(--ink); border: 1px solid var(--line); }
+h3.sub { margin: 1.8rem 0 .8rem; font-size: 1.1rem; color: var(--muted); }
+
+/* ---------- 6. Contact + footer ---------- */
+.contact a { color: var(--board); font-weight: 600; word-break: break-all; }
+footer { margin-top: 4rem; background: var(--board); color: #9fbab5; text-align: center; padding: 1.5rem 0; font-family: var(--head); font-size: .9rem; }
+
+/* ---------- 7. Responsive: stack the hero on small screens ---------- */
+@media (max-width: 720px) {
+  .hero .wrap { grid-template-columns: 1fr; }
+  .circuit { max-width: 220px; order: -1; justify-self: start; }
+  nav .brand { width: 100%; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+</style>
+</head>
+
+<body>
+
+<!-- ===== Navigation bar ===== -->
+<nav aria-label="Main">
+  <div class="wrap">
+    <a class="brand" href="#about">Sawera Ashraf</a>
+    <a class="link" href="#about">About</a>
+    <a class="link" href="#education">Education</a>
+    <a class="link" href="#skills">Skills</a>
+    <a class="link" href="#projects">Projects</a>
+    <a class="link" href="#workshops">Workshops</a>
+    <a class="link" href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- ===== About Me ===== -->
+<header class="hero" id="about">
+  <div class="wrap">
+    <div>
+      <h1>Sawera Ashraf</h1>
+      <p class="role">Electrical Engineering student, Institute of Space Technology</p>
+      <p>I'm an 18-year-old first-semester engineering student from Rawalpindi. I love electronics and robotics, and I enjoy learning by building things with my own hands. Right now I'm exploring Arduino and line-following robots, and I'm working on communicating technical ideas clearly. My goal is to grow into an engineer who builds useful technology.</p>
+      <div class="btns">
+        <a class="btn primary" href="#projects">See my work</a>
+        <a class="btn ghost" href="#contact">Get in touch</a>
+      </div>
+    </div>
+    <!-- Decorative circuit-trace drawing (inline SVG, no image file needed) -->
+    <svg class="circuit" viewBox="0 0 240 240" role="img" aria-label="Illustration of a circuit board">
+      <g fill="none" stroke="#c2702d" stroke-width="3" stroke-linecap="round">
+        <path d="M20 60 H80 V100 H110"/><path d="M20 120 H60 V160 H110"/>
+        <path d="M20 180 H90 V210 H160 V190"/><path d="M130 20 V60 H200 V100"/>
+        <path d="M170 100 H220 V150"/><path d="M170 130 H190 V190 H220"/>
+      </g>
+      <rect x="105" y="85" width="70" height="70" rx="6" fill="#17413d" stroke="#f0b47e" stroke-width="3"/>
+      <g fill="#c2702d"><circle cx="20" cy="60" r="6"/><circle cx="20" cy="120" r="6"/><circle cx="20" cy="180" r="6"/>
+      <circle cx="130" cy="20" r="6"/><circle cx="220" cy="150" r="6"/><circle cx="220" cy="190" r="6"/></g>
+      <circle cx="125" cy="105" r="4" fill="#f0b47e"/>
+    </svg>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <!-- ===== Educational Background ===== -->
+  <section id="education">
+    <h2>Educational background</h2>
+    <div class="tl">
+      <div>
+        <span class="when">Current</span>
+        <h3>BS Electrical Engineering, Institute of Space Technology</h3>
+        <p>First semester, Department of Electrical Engineering. Rawalpindi/Islamabad.</p>
+      </div>
+      <div>
+        <span class="when">Intermediate</span>
+        <h3>APS Fort Road College, Rawalpindi</h3>
+        <p>College education before joining university.</p>
+      </div>
+      <div>
+        <span class="when">School</span>
+        <h3>FG School, Rawalpindi</h3>
+        <p>Early schooling.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== Skills and Interests ===== -->
+  <section id="skills">
+    <h2>Skills and interests</h2>
+    <h3 class="sub">Skills I'm building</h3>
+    <ul class="chips">
+      <li>Arduino basics</li>
+      <li>Basic circuit building</li>
+      <li>Line-following robot concepts</li>
+      <li>English presentation skills</li>
+      <li>Teamwork</li>
+      <li>HTML and CSS</li>
+      <li>Git and GitHub</li>
+    </ul>
+    <h3 class="sub">Interests</h3>
+    <ul class="chips alt">
+      <li>Electronics</li>
+      <li>Robotics</li>
+    </ul>
+  </section>
+
+  <!-- ===== Projects / Achievements ===== -->
+  <section id="projects">
+    <h2>Projects and achievements</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Achievement</span>
+        <h3>Cross-cultural English presentation</h3>
+        <p>Prepared and delivered a presentation on cross-cultural communication, improving my public speaking and my ability to explain ideas clearly.</p>
+      </article>
+      <article class="card">
+        <span class="tag">In progress</span>
+        <h3>Personal portfolio website</h3>
+        <p>Built with HTML and CSS, version-controlled on GitHub and deployed with GitHub Pages. It is responsive and works on phones and laptops.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Hands-on</span>
+        <h3>Arduino and line follower practice</h3>
+        <p>Applied what I learned in workshops to Arduino programming and the basics of how a line-following robot senses and follows a path.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Workshops ===== -->
+  <section id="workshops">
+    <h2>Workshops attended</h2>
+    <div class="grid">
+      <article class="card">
+        <span class="tag">Robotics</span>
+        <h3>NUST LFR workshop</h3>
+        <p>Learned how a line follower robot (LFR) works: sensors, motors, and the control logic that keeps it on track.</p>
+      </article>
+      <article class="card">
+        <span class="tag">Electronics</span>
+        <h3>Arduino workshop</h3>
+        <p>Learned to program an Arduino microcontroller and connect it to simple electronic components.</p>
+      </article>
+    </div>
+  </section>
+
+  <!-- ===== Contact ===== -->
+  <section id="contact" class="contact">
+    <h2>Contact</h2>
+    <div class="card">
+      <p><strong>Email:</strong> <a href="mailto:arewas129@gmail.com">arewas129@gmail.com</a></p>
+      <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/sawera-ashraf-07b950447" target="_blank" rel="noopener">linkedin.com/in/sawera-ashraf-07b950447</a></p>
+      <p><strong>GitHub:</strong> <a href="https://github.com/SaweraAshraf18" target="_blank" rel="noopener">github.com/SaweraAshraf18</a></p>
+    </div>
+  </section>
+</main>
+
+<footer>&copy; 2026 Sawera Ashraf. Built with HTML and CSS.</footer>
+
+</body>
+</html>
